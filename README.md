@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/dubbl-org/dubbl/main/public/logo.svg" alt="dubbl logo" width="80" height="64" />
+  <img src="logo.svg" alt="dubbl logo" width="80" height="64" />
 </p>
 <h1 align="center">dubbl-go</h1>
 <p align="center">Go client library for the <a href="https://dubbl.dev">Dubbl</a> API.</p>
 
 <p align="center">
   <a href="https://pkg.go.dev/github.com/dubbl-org/dubbl-go"><img alt="Go Reference" src="https://pkg.go.dev/badge/github.com/dubbl-org/dubbl-go.svg" /></a>
-  <a href="/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" /></a>
+  <a href="/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg" /></a>
   <a href="https://github.com/dubbl-org/dubbl-go/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/dubbl-org/dubbl-go/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="https://goreportcard.com/report/github.com/dubbl-org/dubbl-go"><img alt="Go Report Card" src="https://goreportcard.com/badge/github.com/dubbl-org/dubbl-go" /></a>
   <a href="https://codecov.io/gh/dubbl-org/dubbl-go"><img alt="Coverage" src="https://codecov.io/gh/dubbl-org/dubbl-go/branch/main/graph/badge.svg" /></a>
@@ -355,4 +355,4 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ## License
 
-Licensed under the [Apache License 2.0](LICENSE).
+Licensed under the [MIT License](LICENSE).
