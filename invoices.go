@@ -32,17 +32,10 @@ type CalculateInterestResponse struct {
 
 // List returns a list of invoices.
 func (s *InvoicesService) List(ctx context.Context, params *InvoiceListParams) (*ListResponse[Invoice], error) {
-	p := make(map[string]string)
+	path := "/invoices"
 	if params != nil {
-		p = params.ListParams.toMap()
-		if params.Status != nil {
-			p["status"] = *params.Status
-		}
-		if params.ContactID != nil {
-			p["contactId"] = *params.ContactID
-		}
+		path = addQueryParams(path, params.toMap())
 	}
-	path := addQueryParams("/invoices", p)
 
 	req, err := s.client.newRequest(ctx, http.MethodGet, path, nil)
 	if err != nil {

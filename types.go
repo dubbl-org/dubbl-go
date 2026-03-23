@@ -75,6 +75,16 @@ func (d *DateRange) toMap() map[string]string {
 	return m
 }
 
+func mergeStringMaps(dst, src map[string]string) map[string]string {
+	if dst == nil {
+		dst = map[string]string{}
+	}
+	for k, v := range src {
+		dst[k] = v
+	}
+	return dst
+}
+
 // ---------- Address ----------
 
 // Address represents a physical address.
@@ -242,17 +252,12 @@ func (p *InvoiceListParams) toMap() map[string]string {
 		return m
 	}
 	m = p.ListParams.toMap()
+	m = mergeStringMaps(m, (&DateRange{From: p.From, To: p.To}).toMap())
 	if p.Status != nil {
 		m["status"] = *p.Status
 	}
 	if p.ContactID != nil {
 		m["contactId"] = *p.ContactID
-	}
-	if p.From != nil {
-		m["from"] = *p.From
-	}
-	if p.To != nil {
-		m["to"] = *p.To
 	}
 	return m
 }
@@ -361,17 +366,12 @@ func (p *BillListParams) toMap() map[string]string {
 		return m
 	}
 	m = p.ListParams.toMap()
+	m = mergeStringMaps(m, (&DateRange{From: p.From, To: p.To}).toMap())
 	if p.Status != nil {
 		m["status"] = *p.Status
 	}
 	if p.ContactID != nil {
 		m["contactId"] = *p.ContactID
-	}
-	if p.From != nil {
-		m["from"] = *p.From
-	}
-	if p.To != nil {
-		m["to"] = *p.To
 	}
 	return m
 }
@@ -470,17 +470,12 @@ func (p *EntryListParams) toMap() map[string]string {
 		return m
 	}
 	m = p.ListParams.toMap()
+	m = mergeStringMaps(m, (&DateRange{From: p.From, To: p.To}).toMap())
 	if p.Status != nil {
 		m["status"] = *p.Status
 	}
 	if p.AccountID != nil {
 		m["accountId"] = *p.AccountID
-	}
-	if p.From != nil {
-		m["from"] = *p.From
-	}
-	if p.To != nil {
-		m["to"] = *p.To
 	}
 	return m
 }
@@ -532,6 +527,7 @@ func (p *PaymentListParams) toMap() map[string]string {
 		return m
 	}
 	m = p.ListParams.toMap()
+	m = mergeStringMaps(m, (&DateRange{From: p.From, To: p.To}).toMap())
 	if p.ContactID != nil {
 		m["contactId"] = *p.ContactID
 	}
@@ -540,12 +536,6 @@ func (p *PaymentListParams) toMap() map[string]string {
 	}
 	if p.BillID != nil {
 		m["billId"] = *p.BillID
-	}
-	if p.From != nil {
-		m["from"] = *p.From
-	}
-	if p.To != nil {
-		m["to"] = *p.To
 	}
 	return m
 }
@@ -597,17 +587,12 @@ func (p *QuoteListParams) toMap() map[string]string {
 		return m
 	}
 	m = p.ListParams.toMap()
+	m = mergeStringMaps(m, (&DateRange{From: p.From, To: p.To}).toMap())
 	if p.Status != nil {
 		m["status"] = *p.Status
 	}
 	if p.ContactID != nil {
 		m["contactId"] = *p.ContactID
-	}
-	if p.From != nil {
-		m["from"] = *p.From
-	}
-	if p.To != nil {
-		m["to"] = *p.To
 	}
 	return m
 }

@@ -208,26 +208,32 @@ func (c *Client) SetOrganizationID(orgID string) {
 
 // newRequest creates an HTTP request with proper headers.
 func (c *Client) newRequest(ctx context.Context, method, path string, body any) (*http.Request, error) {
-	u := c.baseURL + path
-
 	var bodyReader io.Reader
+	var contentType string
 	if body != nil {
 		b, err := json.Marshal(body)
 		if err != nil {
 			return nil, fmt.Errorf("marshaling request body: %w", err)
 		}
 		bodyReader = bytes.NewReader(b)
+		contentType = "application/json"
 	}
 
-	req, err := http.NewRequestWithContext(ctx, method, u, bodyReader)
+	return c.newRequestWithBody(ctx, method, path, bodyReader, contentType)
+}
+
+func (c *Client) newRequestWithBody(ctx context.Context, method, path string, body io.Reader, contentType string) (*http.Request, error) {
+	u := c.baseURL + path
+
+	req, err := http.NewRequestWithContext(ctx, method, u, body)
 	if err != nil {
 		return nil, err
 	}
 
 	req.Header.Set("Authorization", "Bearer "+c.apiKey)
 	req.Header.Set("User-Agent", c.userAgent)
-	if body != nil {
-		req.Header.Set("Content-Type", "application/json")
+	if contentType != "" {
+		req.Header.Set("Content-Type", contentType)
 	}
 	if c.organizationID != "" {
 		req.Header.Set("x-organization-id", c.organizationID)

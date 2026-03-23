@@ -17,28 +17,21 @@ type QuotesService struct {
 
 // UpdateQuoteParams contains parameters for updating a quote.
 type UpdateQuoteParams struct {
-	ContactID  *string    `json:"contact_id,omitempty"`
-	Currency   *string    `json:"currency,omitempty"`
-	IssueDate  *string    `json:"issue_date,omitempty"`
-	ExpiryDate *string    `json:"expiry_date,omitempty"`
-	Reference  *string    `json:"reference,omitempty"`
-	Notes      *string    `json:"notes,omitempty"`
-	LineItems  []CreateInvoiceLineParams `json:"line_items,omitempty"`
+	ContactID  *string                   `json:"contactId,omitempty"`
+	Currency   *string                   `json:"currencyCode,omitempty"`
+	IssueDate  *string                   `json:"issueDate,omitempty"`
+	ExpiryDate *string                   `json:"expiryDate,omitempty"`
+	Reference  *string                   `json:"reference,omitempty"`
+	Notes      *string                   `json:"notes,omitempty"`
+	LineItems  []CreateInvoiceLineParams `json:"lines,omitempty"`
 }
 
 // List returns a paginated list of quotes.
 func (s *QuotesService) List(ctx context.Context, params *QuoteListParams) (*ListResponse[Quote], error) {
-	p := make(map[string]string)
+	path := "/quotes"
 	if params != nil {
-		p = params.ListParams.toMap()
-		if params.Status != nil {
-			p["status"] = *params.Status
-		}
-		if params.ContactID != nil {
-			p["contact_id"] = *params.ContactID
-		}
+		path = addQueryParams(path, params.toMap())
 	}
-	path := addQueryParams("/quotes", p)
 
 	req, err := s.client.newRequest(ctx, http.MethodGet, path, nil)
 	if err != nil {

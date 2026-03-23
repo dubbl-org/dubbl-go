@@ -19,17 +19,10 @@ type BillResponse struct {
 
 // List returns a list of bills.
 func (s *BillsService) List(ctx context.Context, params *BillListParams) (*ListResponse[Bill], error) {
-	p := make(map[string]string)
+	path := "/bills"
 	if params != nil {
-		p = params.ListParams.toMap()
-		if params.Status != nil {
-			p["status"] = *params.Status
-		}
-		if params.ContactID != nil {
-			p["contactId"] = *params.ContactID
-		}
+		path = addQueryParams(path, params.toMap())
 	}
-	path := addQueryParams("/bills", p)
 
 	req, err := s.client.newRequest(ctx, http.MethodGet, path, nil)
 	if err != nil {

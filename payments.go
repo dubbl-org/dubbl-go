@@ -15,20 +15,10 @@ type PaymentsService struct {
 
 // List returns a list of payments.
 func (s *PaymentsService) List(ctx context.Context, params *PaymentListParams) (*ListResponse[Payment], error) {
-	p := make(map[string]string)
+	path := "/payments"
 	if params != nil {
-		p = params.ListParams.toMap()
-		if params.ContactID != nil {
-			p["contactId"] = *params.ContactID
-		}
-		if params.InvoiceID != nil {
-			p["invoiceId"] = *params.InvoiceID
-		}
-		if params.BillID != nil {
-			p["billId"] = *params.BillID
-		}
+		path = addQueryParams(path, params.toMap())
 	}
-	path := addQueryParams("/payments", p)
 
 	req, err := s.client.newRequest(ctx, http.MethodGet, path, nil)
 	if err != nil {
