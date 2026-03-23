@@ -28,14 +28,10 @@ type EntryResponse struct {
 
 // List returns a list of journal entries.
 func (s *EntriesService) List(ctx context.Context, params *EntryListParams) (*ListResponse[JournalEntry], error) {
-	p := make(map[string]string)
+	path := "/entries"
 	if params != nil {
-		p = params.ListParams.toMap()
-		if params.Status != nil {
-			p["status"] = *params.Status
-		}
+		path = addQueryParams(path, params.toMap())
 	}
-	path := addQueryParams("/entries", p)
 
 	req, err := s.client.newRequest(ctx, http.MethodGet, path, nil)
 	if err != nil {
