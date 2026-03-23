@@ -9,7 +9,6 @@
   <a href="/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg" /></a>
   <a href="https://github.com/dubbl-org/dubbl-go/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/dubbl-org/dubbl-go/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="https://goreportcard.com/report/github.com/dubbl-org/dubbl-go"><img alt="Go Report Card" src="https://goreportcard.com/badge/github.com/dubbl-org/dubbl-go" /></a>
-  <a href="https://codecov.io/gh/dubbl-org/dubbl-go"><img alt="Coverage" src="https://codecov.io/gh/dubbl-org/dubbl-go/branch/main/graph/badge.svg" /></a>
   <a href="https://github.com/dubbl-org/dubbl-go/pulls"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" /></a>
 </p>
 
